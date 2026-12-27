@@ -44,7 +44,7 @@
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const icon = (id) => `<svg class="icon" aria-hidden="true"><use href="#i-${id}"/></svg>`;
   const clock = () => new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  const WHO = { lico: ["Lico", "av-lico", `<img src="/assets/lico-mark.svg" alt="">`], mia: ["Mia", "av-mia", "M"], leo: ["Leo", "av-leo", "L"], cc: ["Claude Code", "av-cc", "C"], cx: ["Codex", "av-cx", "X"] };
+  const WHO = { lico: ["Lico", "av-lico", `<img src="/favicon.svg" alt="">`], mia: ["Mia", "av-mia", "M"], leo: ["Leo", "av-leo", "L"], cc: ["Claude Code", "av-cc", "C"], cx: ["Codex", "av-cx", "X"] };
   const av = (who) => `<b class="av ${WHO[who][1]}" aria-hidden="true">${WHO[who][2]}</b>`;
   const ai = (who) => (who === "cc" || who === "cx" ? '<em class="tag">AI</em>' : "");
   const AGENTS = "Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Antigravity, Kilo Code, OpenClaw, Hermes Agent, Kimi Code, Pi Agent, DeepSeek Harness, Lico Agent.";
