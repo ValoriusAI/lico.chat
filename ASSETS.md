@@ -1,11 +1,11 @@
 # Website assets
 
-- `lico-mark.svg` is the Lico mark: the Lico mascot rendered by the
-  character template in `/lico.js`. It is the transparent master for
-  navigation, footers, guide heroes and the share card.
-- The root `favicon.svg` is a compact Lico on a rounded night tile.
-  `apple-touch-icon.png`, `icon-192.png` and `icon-512.png` are PNG renders
-  of that favicon for platforms that need raster icons.
+- `favicon.svg` uses the Lico client's `apps/desktop/assets/brand/lico-app-icon.svg`
+  with a rounded outer mask. The navigation, chat avatars, guide headers and
+  footers reuse this file. The 192px and 512px manifest icons use the same
+  artwork. The 180px Apple touch icon retains the full square for iOS masking.
+- `lico-mark.svg` is the full-length mascot illustration for guide heroes.
+  The interactive character on the homepage is rendered by `/lico.js`.
 - `og-card.png` is the 1200×630 social preview card, rendered from the mark and
   the site's display type.
 - `fonts/bricolage-grotesque.woff2` is Bricolage Grotesque, sourced from Google
