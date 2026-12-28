@@ -119,12 +119,10 @@ characters. English and Chinese share one hierarchy and composition.
 
 ## Layout
 
-The homepage is the client. `client.css` and `app.js` draw a light desktop
-messenger that fills the page: the conversation list is a rounded card on the
-left, and the conversation and the details pane share the page ground,
-separated by hairlines. Conversation content is capped at 760px. Below 1180px
-the details pane becomes a drawer; below 720px the conversation list becomes a
-drawer.
+The homepage uses a two-column messenger layout. The conversation list sits
+beside a thread with a maximum content width of 760px. Details open in a
+dialog at the right edge. At 720px and below the conversation list opens
+over the thread. The heading and sidebar share the rounded Lico wordmark.
 
 The conversations are the site's sections: Lico (introduction, questions and
 download), Launch crew (a labelled concept preview), Features, Roadmap, Guides
@@ -137,9 +135,10 @@ Without JavaScript the same content is served as a plain document (`.static`),
 which is also the indexed content. Guide pages share the tokens, the mark and
 neutral white cards through `content.css` and `styles.css`.
 
-**The Honest Preview Rule.** Replies are scripted. The Launch crew conversation
-is labelled a concept preview, and the introduction states that today's release
-connects local agents and that messaging with people is roadmap work.
+The welcome thread identifies the scripted demo and introduces local agents
+on Mac. The Launch crew conversation is labelled a concept preview. Its
+suggested actions follow the draft from the initial request to review.
+Editing and sharing are local to the demo.
 
 ## Depth and shape
 

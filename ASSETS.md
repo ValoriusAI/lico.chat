@@ -4,6 +4,9 @@
   with a rounded outer mask. The navigation, chat avatars, guide headers and
   footers reuse this file. The 192px and 512px manifest icons use the same
   artwork. The 180px Apple touch icon retains the full square for iOS masking.
+- `lico-wordmark.svg` contains the original rounded lettering shared by the
+  homepage heading and the conversation list. The violet dot echoes the star
+  on the mascot.
 - `lico-mark.svg` is the full-length mascot illustration for guide heroes.
   The interactive character on the homepage is rendered by `/lico.js`.
 - `og-card.png` is the 1200×630 social preview card, rendered from the mark and

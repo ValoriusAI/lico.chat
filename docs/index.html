@@ -22,13 +22,14 @@
   <meta name="twitter:description" content="An open-source messenger in the making for people and AI agents: share context, pass work along, stay in control. Available for macOS.">
   <link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/lico.css">
-  <link rel="stylesheet" href="/client.css">
-  <script src="/lico.js" defer></script>
+  <link rel="stylesheet" href="/client.css?v=2">
 </head>
 <body>
 <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
@@ -46,20 +47,20 @@
 <div class="app" id="app">
   <aside class="side" aria-label="Conversations">
     <div class="side-top">
-      <a class="brand" href="#lico"><img src="/favicon.svg" alt="" width="28" height="28"><span>Lico</span></a>
+      <a class="brand" href="#lico"><img class="wordmark" src="/assets/lico-wordmark.svg" alt="Lico" width="254" height="106"></a>
       <button class="ib" id="lang" type="button"></button>
-      <a class="ib" id="gh" href="https://github.com/LicoLand/Lico"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+      <a class="ib" id="gh" href="https://github.com/ValoriusAI/Lico"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
     </div>
     <label class="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off"></label>
     <ul class="list" id="list"></ul>
-    <a class="cta" id="get" href="https://github.com/LicoLand/Lico/releases/download/v0.6.1/LicoUp-macos-arm64.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span></span></a>
+    <a class="cta" id="get" href="https://github.com/ValoriusAI/Lico/releases/download/v0.6.1/LicoUp-macos-arm64.dmg"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span></span></a>
   </aside>
   <main class="main">
     <header class="head">
       <button class="ib only-s" id="back" type="button"><svg class="icon flip" aria-hidden="true"><use href="#i-arrow"/></svg></button>
       <span id="head-av"></span>
       <div class="head-text"><strong id="title"></strong><span id="note"></span></div>
-      <button class="ib only-m" id="info-toggle" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></button>
+      <button class="ib only-m" id="info-toggle" aria-controls="info" type="button" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></button>
     </header>
     <div class="log" id="log" role="log" aria-live="polite"></div>
     <div class="dock">
@@ -72,14 +73,17 @@
     </div>
     <div class="pop share" id="share" role="dialog"></div>
   </main>
-  <aside class="info" id="info"></aside>
+  <dialog class="info" id="info">
+    <form method="dialog"><button id="info-close" class="ib" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></form>
+    <div id="details"></div>
+  </dialog>
 </div>
 
 <article class="static">
   <h1>Lico — People. Agents. One conversation.</h1>
   <p class="lede">An open-source messenger where people and AI agents share context, pass work along and deliver results where they belong. You stay in control.</p>
-  <p class="acts"><a class="cta" href="https://github.com/LicoLand/Lico/releases/download/v0.6.1/LicoUp-macos-arm64.dmg">Download for macOS</a><a class="pill" href="https://github.com/LicoLand/Lico">View on GitHub</a></p>
-  <p>Today: 13 local agents on Macs with Apple silicon. Messaging with people is on the roadmap. v0.6.1 is the current release; the <a href="https://github.com/LicoLand/Lico/releases/tag/v0.6.1">release page</a> has the DMG and verification files.</p>
+  <p class="acts"><a class="cta" href="https://github.com/ValoriusAI/Lico/releases/download/v0.6.1/LicoUp-macos-arm64.dmg">Download for macOS</a><a class="pill" href="https://github.com/ValoriusAI/Lico">View on GitHub</a></p>
+  <p>Today: 13 local agents on Macs with Apple silicon. Messaging with people is on the roadmap. v0.6.1 is the current release; the <a href="https://github.com/ValoriusAI/Lico/releases/tag/v0.6.1">release page</a> has the DMG and verification files.</p>
   <h2 id="agents">Works with the agents you already use</h2>
   <p>Claude Code, Codex, Cursor, GitHub Copilot, OpenCode, Antigravity, Kilo Code, OpenClaw, Hermes Agent, Kimi Code, Pi Agent, DeepSeek Harness, Lico Agent. <a href="/status/">13 built-in adapters · check compatibility</a></p>
   <h2 id="features">Available today</h2>
@@ -111,8 +115,8 @@
   <details><summary>Which agents does it work with?</summary><p>13 built-in adapters, including Claude Code, Codex, Cursor, GitHub Copilot and OpenCode. Install and set up each agent first; its version and interface decide what works. <a href="/status/">Check compatibility</a></p></details>
   <details><summary>Does local-first mean offline?</summary><p>Not quite. Your conversations stay on your device, but an agent you pick may use an online model, which sees what you send it. <a href="/security/">Privacy boundaries</a></p></details>
   <details><summary>Human-agent or multi-agent collaboration?</summary><p>Both fit. Human-agent collaboration keeps you in charge of goals, context and approvals; multi-agent collaboration means several agents share the work. One conversation can involve both. <a href="/human-agent-collaboration-client/">The collaboration model</a></p></details>
-  <details><summary>Can I download it today?</summary><p>Yes. v0.6.1 is available for Macs with Apple silicon. The release page has the DMG and verification files. <a href="https://github.com/LicoLand/Lico/releases/tag/v0.6.1">See the release</a></p></details>
-  <footer><p>Lico by <a href="https://lico.land/">LicoLand</a> · Open source under AGPL-3.0-or-later</p></footer>
+  <details><summary>Can I download it today?</summary><p>Yes. v0.6.1 is available for Macs with Apple silicon. The release page has the DMG and verification files. <a href="https://github.com/ValoriusAI/Lico/releases/tag/v0.6.1">See the release</a></p></details>
+  <footer><p>Lico by <a href="https://valorius.ai/">Valorius AI</a> · Open source under AGPL-3.0-or-later</p></footer>
 </article>
 <script type="application/ld+json">
 {
@@ -128,10 +132,10 @@
     {
       "@type": "Organization",
       "@id": "https://lico.chat/#organization",
-      "name": "LicoLand",
-      "url": "https://lico.land/",
+      "name": "Valorius AI",
+      "url": "https://valorius.ai/",
       "sameAs": [
-        "https://github.com/LicoLand"
+        "https://github.com/ValoriusAI"
       ]
     },
     {
@@ -144,21 +148,21 @@
       "description": "Open-source, local-first Human-Agent Collaboration Client built around conversation, context, and approvals, with local-agent conversations as its current foundation.",
       "isAccessibleForFree": true,
       "license": "https://www.gnu.org/licenses/agpl-3.0.html",
-      "codeRepository": "https://github.com/LicoLand/Lico",
+      "codeRepository": "https://github.com/ValoriusAI/Lico",
       "author": {
         "@id": "https://lico.chat/#organization"
       },
       "sameAs": [
-        "https://github.com/LicoLand/Lico"
+        "https://github.com/ValoriusAI/Lico"
       ],
       "softwareVersion": "0.6.1",
       "operatingSystem": "macOS on Apple silicon",
-      "downloadUrl": "https://github.com/LicoLand/Lico/releases/download/v0.6.1/LicoUp-macos-arm64.dmg"
+      "downloadUrl": "https://github.com/ValoriusAI/Lico/releases/download/v0.6.1/LicoUp-macos-arm64.dmg"
     }
   ]
 }
 </script>
 <script src="/lico.js"></script>
-<script src="/app.js"></script>
+<script src="/app.js?v=2"></script>
 </body>
 </html>

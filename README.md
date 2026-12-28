@@ -5,10 +5,10 @@ Updated: 2026-11-17
 Public product website for Lico, a secure conversation experience shared by
 people and agents. The current local-agent client is its first implementation
 phase. Product facts remain owned by the
-[Lico repository](https://github.com/LicoLand/Lico).
+[Lico repository](https://github.com/ValoriusAI/Lico).
 
 The download entry points to the Apple silicon macOS DMG in the public
-[v0.6.1 GitHub Release](https://github.com/LicoLand/Lico/releases/tag/v0.6.1).
+[v0.6.1 GitHub Release](https://github.com/ValoriusAI/Lico/releases/tag/v0.6.1).
 That release does not establish availability on other platforms, in the App
 Store, or on an operating official network. Full Cordinary endpoint integration
 remains future work. The website brings the available download and current agent setup requirements
