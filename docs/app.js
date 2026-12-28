@@ -96,7 +96,18 @@
     }
     return el;
   };
-  const bottom = () => { log.scrollTo({ top: log.scrollHeight, behavior: still ? "instant" : "smooth" }); };
+  // Keep a pending decision visible after reflow unless the reader scrolled up.
+  let atEnd = true;
+  const bottom = (instant = still) => {
+    atEnd = true;
+    log.scrollTo({ top: log.scrollHeight, behavior: instant ? "instant" : "smooth" });
+  };
+  log.addEventListener("scroll", () => {
+    atEnd = log.scrollHeight - log.scrollTop - log.clientHeight <= 2;
+  });
+  new ResizeObserver(() => {
+    if (atEnd && log.lastElementChild?.classList.contains("ask")) bottom(true);
+  }).observe(log);
   const push = (id, item) => { C[id].log.push(item); if (id === now) { log.append(node(item)); drawChips(); bottom(); } else C[id].unread = true; drawList(); };
   const say = (id, items, wait = 650) => {
     const who = items[0]?.who, typing = document.createElement("div");
@@ -133,7 +144,7 @@
     $("head-av").innerHTML = mark(now); $("title").textContent = t(now); $("note").textContent = t(C[now].note); input.placeholder = t("box") + t(now); input.setAttribute("aria-label", input.placeholder);
     C[now].unread = false; log.replaceChildren(...C[now].log.map(node));
     drawChips();
-    log.scrollTo({ top: log.scrollHeight, behavior: "instant" });
+    bottom(true);
     drawList(); drawInfo(); closeShare(); $("mention").classList.remove("open");
   };
   const open = (id) => { now = id; history.replaceState(null, "", SLUG[id] ? `#${SLUG[id]}` : location.pathname + location.search); $("app").classList.remove("is-list"); $("info").close(); draw(); if (matchMedia("(min-width: 721px)").matches) input.focus(); };
